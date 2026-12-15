@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1496574498,
+    "name": "BD2Germany",
+    "html_url": "https://github.com/FhamidAurnob/BD2Germany",
+    "description": null,
+    "language": "Kotlin",
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-14T16:06:39Z"
+  },
+  {
+    "id": 1475503817,
+    "name": "TakaTrack",
+    "html_url": "https://github.com/FhamidAurnob/TakaTrack",
+    "description": null,
+    "language": "Kotlin",
+    "stargazers_count": 0,
+    "pushed_at": "2026-11-28T11:39:59Z"
+  },
+  {
+    "id": 1466769124,
+    "name": "Suicidal-Tendency-Prediction-ML",
+    "html_url": "https://github.com/FhamidAurnob/Suicidal-Tendency-Prediction-ML",
+    "description": "Machine learning models for detecting suicidal tendency in social media text. Compares classical ML and deep learning classifiers on labeled posts, using NLP preprocessing and feature extraction (TF-IDF, word embeddings), and evaluates them with accuracy, precision, recall and F1-score.",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2026-11-21T17:04:40Z"
+  },
+  {
+    "id": 1465735368,
+    "name": "CherryCharm-v2.0",
+    "html_url": "https://github.com/FhamidAurnob/CherryCharm-v2.0",
+    "description": null,
+    "language": "Kotlin",
+    "stargazers_count": 0,
+    "pushed_at": "2026-11-20T17:57:35Z"
+  },
+  {
+    "id": 1464436065,
+    "name": "GreenO2",
+    "html_url": "https://github.com/FhamidAurnob/GreenO2",
+    "description": null,
+    "language": "Kotlin",
+    "stargazers_count": 0,
+    "pushed_at": "2026-11-20T10:04:40Z"
+  },
+  {
+    "id": 841012568,
+    "name": "Ani_Weather",
+    "html_url": "https://github.com/FhamidAurnob/Ani_Weather",
+    "description": null,
+    "language": "Kotlin",
+    "stargazers_count": 0,
+    "pushed_at": "2026-11-10T21:44:18Z"
+  }
+]

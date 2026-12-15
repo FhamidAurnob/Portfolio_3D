@@ -102,7 +102,63 @@ const Wave = () => (
   </div>
 );
 
-const map = { weather: Weather, cherry: Cherry, green: Green, gold: Gold, candles: Candles, wave: Wave };
+const STARS = Array.from({ length: 38 }, (_, i) => ({
+  x: (i * 61) % 100, y: (i * 37) % 62, r: i % 3 === 0 ? 1.6 : 1, d: (i % 7) * 0.4,
+}));
+
+const Flight = () => (
+  <div className="absolute inset-0 bg-gradient-to-b from-[#0b1036] via-[#1b1550] to-[#3a1d5c] overflow-hidden">
+    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMin meet" className="absolute inset-0 w-full h-full">
+      {STARS.map((s, i) => (
+        <circle key={i} cx={s.x * 4} cy={s.y * 2.2} r={s.r} fill="#fff">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="2.6s" begin={`${s.d}s`} repeatCount="indefinite" />
+        </circle>
+      ))}
+      <path id="bd-de-route" d="M70 100 Q 200 -10 330 72" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="1.5" strokeDasharray="5 6">
+        <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite" />
+      </path>
+      {/* Bangladesh */}
+      <g transform="translate(70 100)">
+        <circle r="17" fill="#006a4e" stroke="#fff" strokeOpacity=".7" strokeWidth="2" />
+        <circle r="7.5" cx="-2" fill="#f42a41" />
+        <circle r="24" fill="none" stroke="#34d399" strokeOpacity=".5">
+          <animate attributeName="r" values="18;30" dur="2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite" />
+        </circle>
+      </g>
+      {/* Germany */}
+      <g transform="translate(330 72)">
+        <clipPath id="de-clip"><circle r="17" /></clipPath>
+        <g clipPath="url(#de-clip)">
+          <rect x="-17" y="-17" width="34" height="11.4" fill="#000" />
+          <rect x="-17" y="-5.6" width="34" height="11.4" fill="#dd0000" />
+          <rect x="-17" y="5.8" width="34" height="11.4" fill="#ffce00" />
+        </g>
+        <circle r="17" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="2" />
+      </g>
+      {/* plane */}
+      <g>
+        <path d="M-9 0 L9 0 M2 0 L-3 -7 M2 0 L-3 7 M-7 0 L-9 -3 M-7 0 L-9 3" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+        <animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+          <mpath href="#bd-de-route" />
+        </animateMotion>
+      </g>
+    </svg>
+    <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4">
+      <div>
+        <p className="font-display text-2xl sm:text-3xl font-extrabold text-white">Dhaka → Germany</p>
+        <p className="font-mono text-[10px] text-white/70 tracking-widest">PROGRAMS · VPD · ECTS · VISA · TRANSLATOR</p>
+      </div>
+      <div className="hidden sm:flex gap-2">
+        {["Android", "Web"].map((t) => (
+          <span key={t} className="glass rounded-xl px-3 py-1.5 font-mono text-[10px] text-white">{t}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const map = { flight: Flight, weather: Weather, cherry: Cherry, green: Green, gold: Gold, candles: Candles, wave: Wave };
 
 const ProjectArt = ({ theme }) => {
   const Art = map[theme] || Wave;

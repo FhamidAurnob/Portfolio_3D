@@ -42,7 +42,7 @@ const yearsExp = Math.floor((Date.now() - careerStart) / (365.25 * 24 * 3600 * 1
 
 export const stats = [
   { value: yearsExp, suffix: "+", label: "Years in industry" },
-  { value: 6, suffix: "+", label: "Products shipped" },
+  { value: 7, suffix: "+", label: "Products shipped" },
   { value: 3, suffix: "", label: "Thesis papers" },
   { value: 10, suffix: "+", label: "Languages & frameworks" },
 ];
@@ -170,51 +170,66 @@ export const skillGroups = [
   },
 ];
 
-export const projectFilters = ["All", "Mobile", "Fintech", "Trading"];
+export const projectFilters = ["All", "Mobile", "Web", "Fintech", "Trading"];
 
+// Each project: categories drive the filter tabs, links render as buttons.
+// featured: true makes the card twice as wide.
 export const projects = [
   {
-    name: "Animated Weather",
-    category: "Mobile",
+    name: "BD2Germany",
+    categories: ["Mobile", "Web"],
+    label: "Android · Web",
     featured: true,
-    badge: "Latest",
+    badge: "New",
     description:
-      "My newest Kotlin build — a weather app with animated scenes that change to match the conditions outside, so the forecast feels alive instead of just being read.",
-    tags: ["Kotlin", "Android", "Animations"],
-    theme: "weather",
-    link: "https://github.com/FhamidAurnob/Ani_Weather",
+      "A pocket guide from Bangladesh to a German university — program search, VPD and ECTS calculators, admission chances, an application tracker and an on-device German translator. Ships as an Android app and as a website.",
+    tags: ["Kotlin", "Jetpack Compose", "ML Kit", "HTML/CSS/JS"],
+    theme: "flight",
+    links: [
+      { label: "Website", href: "https://bd2germany.netlify.app" },
+      { label: "Android app", href: "https://github.com/FhamidAurnob/BD2Germany" },
+    ],
   },
   {
     name: "CherryCharm v2.0",
-    category: "Mobile",
+    categories: ["Mobile"],
     description:
       "A full e-commerce Android app built with Kotlin and Jetpack Compose — product browsing, cart and a modern, fluid shopping experience.",
     tags: ["Kotlin", "Jetpack Compose", "E-commerce"],
     theme: "cherry",
-    link: "https://github.com/FhamidAurnob/CherryCharm-v2.0",
+    links: [{ label: "View on GitHub", href: "https://github.com/FhamidAurnob/CherryCharm-v2.0" }],
+  },
+  {
+    name: "Animated Weather",
+    categories: ["Mobile"],
+    featured: true,
+    description:
+      "A Kotlin weather app with animated scenes that change to match the conditions outside, so the forecast feels alive instead of just being read.",
+    tags: ["Kotlin", "Android", "Animations"],
+    theme: "weather",
+    links: [{ label: "View on GitHub", href: "https://github.com/FhamidAurnob/Ani_Weather" }],
   },
   {
     name: "GreenO2",
-    category: "Mobile",
+    categories: ["Mobile"],
     description:
       "A carbon-tracking app (formerly Green Miles) that helps people measure and cut their footprint. Built as a team project.",
     tags: ["Android", "Sustainability", "Team"],
     theme: "green",
-    link: "https://github.com/FhamidAurnob/GreenO2",
+    links: [{ label: "View on GitHub", href: "https://github.com/FhamidAurnob/GreenO2" }],
   },
   {
     name: "GoldHunt",
-    category: "Fintech",
+    categories: ["Fintech", "Web"],
     description:
       "A fintech platform for gold-backed crypto with built-in algorithmic trading — on the web and on Android.",
     tags: ["Fintech", "Web", "Android"],
     theme: "gold",
-    link: "https://goldhunt.online",
-    linkLabel: "Visit site",
+    links: [{ label: "Visit site", href: "https://goldhunt.online" }],
   },
   {
     name: "SMC / ICT Expert Advisors",
-    category: "Trading",
+    categories: ["Trading"],
     description:
       "A family of MQL5 Expert Advisors for XAUUSD that trade Smart Money Concepts — CHoCH, BOS, Order Blocks and Fair Value Gaps.",
     tags: ["MQL5", "MetaTrader 5", "XAUUSD"],
@@ -222,7 +237,7 @@ export const projects = [
   },
   {
     name: "Auto-Optimizing Indicators",
-    category: "Trading",
+    categories: ["Trading"],
     description:
       "Pine Script indicators that tune their own parameters, published as an invite-only product on TradingView.",
     tags: ["Pine Script", "TradingView", "Optimization"],
